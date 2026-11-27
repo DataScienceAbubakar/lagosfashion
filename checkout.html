@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Checkout | DBSLagosFashion</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#132a13">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Minimal Header for Checkout -->
+    <header class="site-header">
+        <div class="container header-inner" style="justify-content: space-between;">
+            <a href="index.html" class="brand-logo">
+                <img src="images/logo.svg" alt="DBSLagosFashion" width="160" height="40">
+            </a>
+            <div style="font-size: 0.85rem; font-weight: 700; color: var(--success); display: flex; align-items: center; gap: 6px;">
+                <span>🔒 256-Bit Encrypted Secure Checkout</span>
+            </div>
+            <a href="cart.html" style="font-size: 0.85rem; color: var(--gold-dark); text-decoration: underline; font-weight: 600;">Return to Bag</a>
+        </div>
+    </header>
+
+    <main class="section" style="padding-top: 30px;">
+        <div class="container">
+            
+            <!-- 3-Step Checkout Progress -->
+            <div class="checkout-steps">
+                <div class="step-node active">
+                    <div class="step-bubble">1</div>
+                    <span>Address</span>
+                </div>
+                <div class="step-node active">
+                    <div class="step-bubble">2</div>
+                    <span>Delivery</span>
+                </div>
+                <div class="step-node active">
+                    <div class="step-bubble">3</div>
+                    <span>Payment</span>
+                </div>
+            </div>
+
+            <form id="checkoutForm" onsubmit="processCheckoutOrder(event)">
+                <div class="cart-layout">
+                    <!-- Left Column: Checkout Forms -->
+                    <div>
+                        <!-- Section 1: Customer & Address Information -->
+                        <div class="checkout-card">
+                            <div class="checkout-card-header">
+                                <div class="checkout-card-num">1</div>
+                                <h3 style="font-size: 1.15rem; margin: 0;">Lagos Customer & Delivery Address</h3>
+                            </div>
+
+                            <div class="form-grid two-col" style="margin-bottom: 14px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="customerName">Full Name *</label>
+                                    <input type="text" id="customerName" class="form-control" placeholder="e.g. Olawale Adeleke" required value="Adewale Bakare">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="customerPhone">Nigerian Phone (for Dispatch Rider) *</label>
+                                    <input type="tel" id="customerPhone" class="form-control" placeholder="0803 123 4567" required value="08034567890">
+                                </div>
+                            </div>
+
+                            <div class="form-grid two-col" style="margin-bottom: 14px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="customerEmail">Email Address (Order Confirmation) *</label>
+                                    <input type="email" id="customerEmail" class="form-control" placeholder="olawale@gmail.com" required value="adewale.bakare@gmail.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="lagosAreaSelect">Lagos Area / City *</label>
+                                    <select id="lagosAreaSelect" class="form-control" required>
+                                        <option value="lekki">Lekki Phase 1</option>
+                                        <option value="vi">Victoria Island (VI)</option>
+                                        <option value="ikoyi">Ikoyi</option>
+                                        <option value="ajah">Ajah / Sangotedo</option>
+                                        <option value="ikeja">Ikeja GRA / Allen</option>
+                                        <option value="yaba">Yaba / Akoka</option>
+                                        <option value="surulere">Surulere</option>
+                                        <option value="gbagada">Gbagada / Anthony</option>
+                                        <option value="magodo">Magodo / Shangisha</option>
+                                        <option value="festac">Festac Town</option>
+                                        <option value="ikorodu">Ikorodu</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: 14px;">
+                                <label class="form-label" for="customerAddress">Detailed Street Address & Landmark *</label>
+                                <textarea id="customerAddress" class="form-control" rows="2" placeholder="House number, street name, and nearest prominent landmark..." required>Flat 4B, Admiralty Towers, Opposite Filmhouse Cinema, Lekki Phase 1</textarea>
+                            </div>
+                        </div>
+
+                        <!-- Section 2: Delivery Speed & Zone -->
+                        <div class="checkout-card">
+                            <div class="checkout-card-header">
+                                <div class="checkout-card-num">2</div>
+                                <h3 style="font-size: 1.15rem; margin: 0;">Delivery Zone & Dispatch Speed</h3>
+                            </div>
+
+                            <div class="form-group" style="margin-bottom: 14px;">
+                                <label class="form-label" for="deliveryZoneSelect">Choose Your Delivery Region:</label>
+                                <select id="deliveryZoneSelect" class="form-control">
+                                    <option value="lagos_island">Lagos Island (Lekki, VI, Ikoyi, Ajah) - ₦2,500</option>
+                                    <option value="lagos_mainland">Lagos Mainland (Ikeja, Yaba, Surulere, Gbagada) - ₦3,000</option>
+                                    <option value="lagos_outskirts">Lagos Outskirts (Ikorodu, Epe, Badagry) - ₦4,000</option>
+                                    <option value="interstate_delivery">Interstate (Abuja, PH, Ibadan, etc.) - ₦5,500</option>
+                                </select>
+                            </div>
+
+                            <div id="deliveryTimeHint" style="font-size: 0.82rem; font-weight: 700; color: var(--success); padding: 8px 12px; background: #ecfdf5; border-radius: var(--radius-sm);">
+                                Estimated Dispatch: Same Day / Next Day Courier Delivery
+                            </div>
+                        </div>
+
+                        <!-- Section 3: Jumia-like Multi-Channel Payment System -->
+                        <div class="checkout-card">
+                            <div class="checkout-card-header">
+                                <div class="checkout-card-num">3</div>
+                                <h3 style="font-size: 1.15rem; margin: 0;">Select Payment Method</h3>
+                            </div>
+
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+                                Choose your preferred payment option below. All transactions are securely routed through Paystack & Central Bank licensed gateways.
+                            </p>
+
+                            <!-- Payment Tabs -->
+                            <div class="payment-tabs">
+                                <button type="button" class="payment-tab-btn active" data-method="card">
+                                    <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                                    <span>Debit/Credit Card</span>
+                                </button>
+                                <button type="button" class="payment-tab-btn" data-method="transfer">
+                                    <svg viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 10v11M19 10v11M9 10v11M15 10v11M12 3l9 7H3z"/></svg>
+                                    <span>Bank Transfer</span>
+                                </button>
+                                <button type="button" class="payment-tab-btn" data-method="ussd">
+                                    <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                                    <span>USSD Dial</span>
+                                </button>
+                                <button type="button" class="payment-tab-btn" data-method="pod">
+                                    <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                                    <span>Pay on Delivery</span>
+                                </button>
+                            </div>
+
+                            <!-- Panel 1: Card Payment -->
+                            <div id="panel_card" class="payment-panel active">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                                    <span style="font-size: 0.85rem; font-weight: 700;">Enter Card Details</span>
+                                    <span id="cardTypeBadge" style="font-size: 0.8rem; font-weight: 700; color: var(--success);">🇳🇬 Verve, Visa, Mastercard</span>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 12px;">
+                                    <label class="form-label" for="cardNumberInput">Card Number</label>
+                                    <input type="text" id="cardNumberInput" class="form-control" placeholder="5061 2345 6789 0123" maxlength="19" value="5061 9823 4410 8821">
+                                </div>
+
+                                <div class="form-grid two-col">
+                                    <div class="form-group">
+                                        <label class="form-label" for="cardExpiryInput">Expiry Date (MM/YY)</label>
+                                        <input type="text" id="cardExpiryInput" class="form-control" placeholder="08/28" maxlength="5" value="11/28">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="cardCvvInput">CVV (3 or 4 Digits)</label>
+                                        <input type="password" id="cardCvvInput" class="form-control" placeholder="123" maxlength="4" value="492">
+                                    </div>
+                                </div>
+                                <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 10px;">
+                                    🔐 You may be prompted to enter a One-Time Password (OTP) sent to your registered Nigerian banking telephone.
+                                </div>
+                            </div>
+
+                            <!-- Panel 2: Bank Transfer (Dedicated Virtual Account) -->
+                            <div id="panel_transfer" class="payment-panel">
+                                <div class="virtual-bank-box">
+                                    <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Transfer exactly to this temporary virtual account:</div>
+                                    <div id="virtualAccountNumber" class="account-number-display">0124893120</div>
+                                    <div style="font-weight: 800; font-size: 0.95rem; color: var(--primary);">TITAN TRUST / WEMA BANK</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">Account Name: DBS-LAGOS-CHECKOUT-REF984</div>
+                                    <button type="button" class="copy-btn" onclick="copyAccountNumber()">📋 Copy Account Number</button>
+                                </div>
+
+                                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; padding: 8px 12px; background: white; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+                                    <span>Amount to Transfer: <strong id="transferExactAmount" style="color: var(--primary);">₦0</strong></span>
+                                    <span class="countdown-timer">Expires in: <span id="transferTimer">14:59</span></span>
+                                </div>
+                                <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 10px;">
+                                    ⚡ Automatic confirmation: Our payment gateway automatically detects your deposit within 30 seconds of transfer from your banking app.
+                                </p>
+                            </div>
+
+                            <!-- Panel 3: USSD Payment -->
+                            <div id="panel_ussd" class="payment-panel">
+                                <div class="form-group" style="margin-bottom: 14px;">
+                                    <label class="form-label" for="ussdBankSelect">Select Your Bank:</label>
+                                    <select id="ussdBankSelect" class="form-control" onchange="updateUssdDisplay()">
+                                        <option value="gtb">GTBank (*737*)</option>
+                                        <option value="zenith">Zenith Bank (*966*)</option>
+                                        <option value="access">Access Bank (*901*)</option>
+                                        <option value="firstbank">First Bank (*894*)</option>
+                                        <option value="uba">UBA (*919*)</option>
+                                    </select>
+                                </div>
+
+                                <div class="ussd-code-box">
+                                    <div style="font-size: 0.85rem; color: var(--text-muted);">Dial this code on your mobile phone:</div>
+                                    <div id="ussdCodeDisplay" class="ussd-dial-display">*737*2*48500*0123#</div>
+                                    <button type="button" class="btn btn-outline btn-sm" onclick="copyUssdCode()" style="margin-top: 6px;">
+                                        📲 Click to Copy USSD Code
+                                    </button>
+                                </div>
+                                <p style="font-size: 0.78rem; color: var(--text-muted);">
+                                    Ensure you dial from the SIM card linked to your Nigerian bank account. Enter your USSD banking PIN when prompted.
+                                </p>
+                            </div>
+
+                            <!-- Panel 4: Pay on Delivery (POS or Cash) -->
+                            <div id="panel_pod" class="payment-panel">
+                                <div class="pod-alert" id="podEligibilityNotice">
+                                    ✅ Pay on Delivery is available for your address. Pay with Cash or POS to our dispatch rider upon receipt.
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 12px;">
+                                    <label class="form-label">Preferred Payment at Delivery:</label>
+                                    <div style="display: flex; gap: 16px; font-size: 0.9rem;">
+                                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                                            <input type="radio" name="podOption" value="pos" checked> Dispatch Rider POS Terminal (Card)
+                                        </label>
+                                        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                                            <input type="radio" name="podOption" value="cash"> Exact Cash
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <p style="font-size: 0.78rem; color: var(--text-muted);">
+                                    Kindly ensure your phone is reachable so the courier rider can confirm your availability before dispatch from our Lekki distribution centre.
+                                </p>
+                            </div>
+
+                            <!-- Complete Order Button -->
+                            <div style="margin-top: 24px;">
+                                <button type="submit" id="completeOrderBtn" class="btn btn-primary btn-block" style="font-size: 1.1rem; height: 54px;">
+                                    🔒 Complete Order & Pay
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Order Summary Sidebar -->
+                    <div>
+                        <div class="cart-summary-card">
+                            <h3 class="summary-title">Your Order</h3>
+                            <div id="checkoutItemsList">
+                                <!-- Populated dynamically -->
+                            </div>
+
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <strong id="checkoutSubtotal">₦0</strong>
+                            </div>
+
+                            <div class="summary-row" id="checkoutDiscountRow" style="display: none; color: var(--success);">
+                                <span>Coupon Discount:</span>
+                                <strong id="checkoutDiscount">-₦0</strong>
+                            </div>
+
+                            <div class="summary-row">
+                                <span>Lagos Delivery:</span>
+                                <strong id="checkoutDeliveryFee">₦2,500</strong>
+                            </div>
+
+                            <div class="summary-row total-row">
+                                <span>Total to Pay:</span>
+                                <strong id="checkoutFinalTotal">₦0</strong>
+                            </div>
+
+                            <div style="margin-top: 18px; padding: 12px; background: #f8fafc; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 0.8rem; color: var(--text-muted);">
+                                🛡️ <strong>DBS Lagos Guarantee:</strong> Free size exchange within 7 days if your fit is not 100% flattering.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Simulated 3D Secure / OTP Modal for Card Payment -->
+    <div id="otpModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 3000; align-items: center; justify-content: center; padding: 16px;">
+        <div style="background: white; max-width: 440px; width: 100%; border-radius: var(--radius-lg); padding: 28px; text-align: center; box-shadow: var(--shadow-lg);">
+            <div style="font-size: 1.8rem; margin-bottom: 10px;">🔐</div>
+            <h3 style="font-size: 1.3rem; margin-bottom: 8px;">Paystack 3D-Secure Verification</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px;">
+                An SMS with your One-Time Password (OTP) has been sent to your mobile phone ending in <strong id="otpPhoneEnding">...890</strong> for card ending in <strong id="otpCardEnding">...8821</strong>.
+            </p>
+
+            <div class="form-group" style="margin-bottom: 18px;">
+                <input type="text" id="otpInput" class="form-control" placeholder="Enter 4-digit OTP (e.g. 1234)" style="text-align: center; font-size: 1.4rem; letter-spacing: 6px; font-weight: 800;" maxlength="6" value="1234">
+                <div style="font-size: 0.75rem; color: var(--success); margin-top: 4px;">Demo mode: Pre-filled with valid OTP (1234)</div>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button type="button" class="btn btn-outline btn-block btn-sm" onclick="document.getElementById('otpModal').style.display='none'">Cancel</button>
+                <button type="button" class="btn btn-primary btn-block btn-sm" onclick="confirmOtpAndComplete()">Authorize Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Home</span>
+        </a>
+        <a href="catalog.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+            <span>Catalog</span>
+        </a>
+        <a href="cart.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            <span>Bag</span>
+        </a>
+        <a href="javascript:void(0)" onclick="openWhatsAppOrder()" class="bottom-nav-item whatsapp-nav">
+            <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
+            <span>WhatsApp</span>
+        </a>
+    </nav>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

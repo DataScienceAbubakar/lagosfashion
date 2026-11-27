@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalog & Collections | DBSLagosFashion</title>
+    <meta name="description" content="Browse the full DBSLagosFashion ready-to-wear collection. Filter by Women, Men, Accessories, Agbada, Adire Silk. Fast delivery across Lagos.">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#132a13">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <aside class="announcement-bar">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <span>📍 Island & Mainland Courier Dispatch Mon – Sat | Sizing assistance on WhatsApp</span>
+            <button class="data-saver-pill" onclick="toggleLiteMode()">
+                <span>⚡</span> <span>Data-Saver: OFF</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Header Navigation -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-logo" aria-label="DBSLagosFashion Home">
+                <img src="images/logo.svg" alt="DBSLagosFashion Logo" width="180" height="44">
+            </a>
+
+            <nav class="desktop-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="catalog.html" class="nav-link active">Shop Collection</a>
+                <a href="catalog.html?cat=women" class="nav-link">Women</a>
+                <a href="catalog.html?cat=men" class="nav-link">Men</a>
+                <a href="about.html" class="nav-link">Our Atelier</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="javascript:void(0)" onclick="openWhatsAppOrder()" class="icon-btn" style="color: #16a34a;" title="Chat on WhatsApp">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
+                </a>
+                <a href="cart.html" class="icon-btn" aria-label="Shopping Bag">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+                <a href="index.html">Home</a> &gt; <span style="color: var(--primary); font-weight: 700;">Catalog</span>
+            </div>
+
+            <div class="section-header" style="text-align: left; margin-bottom: 24px;">
+                <span class="section-tag">2026 Collection</span>
+                <h1 style="font-size: 2.2rem; margin-bottom: 8px;">Ready-to-Wear Atelier Pieces</h1>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Carefully crafted with high-grade Nigerian Adire, Irish Linen, and Hollandis wax fabrics.</p>
+            </div>
+
+            <!-- Toolbar / Filter Bar -->
+            <div class="shop-toolbar">
+                <div class="filter-chips">
+                    <button class="chip-btn active" data-filter="all" onclick="filterCategory('all', this)">All Pieces</button>
+                    <button class="chip-btn" data-filter="women" onclick="filterCategory('women', this)">Women</button>
+                    <button class="chip-btn" data-filter="men" onclick="filterCategory('men', this)">Men</button>
+                    <button class="chip-btn" data-filter="accessories" onclick="filterCategory('accessories', this)">Accessories</button>
+                    <button class="chip-btn" data-filter="unisex" onclick="filterCategory('unisex', this)">Unisex</button>
+                </div>
+
+                <div style="display: flex; gap: 10px; align-items: center; width: 100%; max-width: 320px;">
+                    <select id="catalogSortSelect" class="sort-select" style="flex-grow: 1;" onchange="handleSortChange(this.value)">
+                        <option value="featured">Sort: Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Top Customer Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Result Count -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 0.85rem; color: var(--text-muted);">
+                <span id="productCounterText">Showing all 8 curated designs</span>
+                <span style="display: flex; align-items: center; gap: 4px;">
+                    <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #16a34a;"></span>
+                    In Stock in Lagos
+                </span>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="product-grid" id="catalogProductGrid">
+                <!-- Rendered dynamically -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Home</span>
+        </a>
+        <a href="catalog.html" class="bottom-nav-item active">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+            <span>Catalog</span>
+        </a>
+        <a href="cart.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            <span>Bag (<span class="cart-badge" style="position: static; display: inline-flex;">0</span>)</span>
+        </a>
+        <a href="javascript:void(0)" onclick="openWhatsAppOrder()" class="bottom-nav-item whatsapp-nav">
+            <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
+            <span>WhatsApp</span>
+        </a>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-bottom" style="border-top: none;">
+            <div>&copy; 2026 DBSLagosFashion. All ready-to-wear designs crafted in Lagos.</div>
+            <div><a href="contact.html">Studio Visit & Inquiries</a></div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let currentFilter = 'all';
+        let currentSort = 'featured';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check URL param e.g. catalog.html?cat=women
+            const urlParams = new URLSearchParams(window.location.search);
+            const catParam = urlParams.get('cat');
+            if (catParam) {
+                const btn = document.querySelector(`[data-filter="${catParam}"]`);
+                if (btn) {
+                    document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = catParam;
+                }
+            }
+            renderCatalog();
+        });
+
+        function filterCategory(cat, btn) {
+            currentFilter = cat;
+            document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderCatalog();
+        }
+
+        function handleSortChange(sortVal) {
+            currentSort = sortVal;
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('catalogProductGrid');
+            const counter = document.getElementById('productCounterText');
+            if (!grid) return;
+
+            let filtered = PRODUCTS.filter(p => {
+                if (currentFilter === 'all') return true;
+                return p.category === currentFilter;
+            });
+
+            // Sorting
+            if (currentSort === 'price-low') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (currentSort === 'price-high') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (currentSort === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+
+            counter.textContent = `Showing ${filtered.length} curated design${filtered.length === 1 ? '' : 's'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 40px;"><p>No items found in this category.</p></div>`;
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(p => {
+                html += `
+                    <article class="product-card">
+                        <a href="product.html?id=${p.id}" class="card-media">
+                            <img src="${p.image}" alt="${p.name}" loading="lazy">
+                            <span class="card-tag">${p.tag}</span>
+                            <span class="card-badge-right">${p.badge}</span>
+                        </a>
+                        <div class="card-body">
+                            <span class="card-category">${p.subCategory}</span>
+                            <h3 class="card-title">
+                                <a href="product.html?id=${p.id}">${p.name}</a>
+                            </h3>
+                            <div class="card-rating">
+                                <span>★★★★★</span>
+                                <span class="rating-count">${p.rating} (${p.reviewsCount})</span>
+                            </div>
+                            <div class="card-prices">
+                                <span class="price-current">${formatNaira(p.price)}</span>
+                                <span class="price-old">${formatNaira(p.oldPrice)}</span>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-primary btn-sm btn-block" onclick="addToCart(${p.id})">Add to Bag</button>
+                                <button class="btn btn-sm" onclick="openWhatsAppOrder('${p.name}', ${p.price})" style="background: #25d366; color: white;" title="Order via WhatsApp">
+                                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            });
+            grid.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

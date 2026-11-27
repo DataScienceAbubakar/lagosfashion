@@ -1,0 +1,363 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | DBSLagosFashion</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#132a13">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <aside class="announcement-bar">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <span>🚚 Island Delivery: ₦2,500 | Mainland Delivery: ₦3,000 | Same-day dispatch available</span>
+            <button class="data-saver-pill" onclick="toggleLiteMode()">
+                <span>⚡</span> <span>Data-Saver: OFF</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Header Navigation -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-logo">
+                <img src="images/logo.svg" alt="DBSLagosFashion Logo" width="180" height="44">
+            </a>
+
+            <nav class="desktop-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="catalog.html" class="nav-link active">Shop Collection</a>
+                <a href="catalog.html?cat=women" class="nav-link">Women</a>
+                <a href="catalog.html?cat=men" class="nav-link">Men</a>
+                <a href="about.html" class="nav-link">Our Atelier</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="javascript:void(0)" onclick="openWhatsAppOrder()" class="icon-btn" style="color: #16a34a;" title="Chat with Stylist">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
+                </a>
+                <a href="cart.html" class="icon-btn" aria-label="Shopping Bag">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container">
+            <!-- Breadcrumbs -->
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px;">
+                <a href="index.html">Home</a> &gt; <a href="catalog.html">Catalog</a> &gt; <span id="breadcrumbTitle" style="color: var(--primary); font-weight: 700;">Product</span>
+            </div>
+
+            <!-- Product Details Grid -->
+            <div class="product-detail-grid">
+                <!-- Gallery Column -->
+                <div class="product-gallery">
+                    <div class="gallery-main">
+                        <img id="mainGalleryImg" src="images/real-adire-kimono.jpeg" alt="Product View" width="600" height="750">
+                    </div>
+                    <div class="gallery-thumbs" id="galleryThumbsContainer">
+                        <!-- Thumbs rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Info Column -->
+                <div class="product-info-panel">
+                    <div>
+                        <span id="productCategoryBadge" class="card-category">Ready-to-Wear</span>
+                        <h1 id="productTitle" class="product-title">Eko Luxe Adire Silk Kimono Set</h1>
+                    </div>
+
+                    <div class="product-meta-row">
+                        <div class="card-rating">
+                            <span>★★★★★</span>
+                            <span id="productRatingText" class="rating-count">4.9 (38 Reviews)</span>
+                        </div>
+                        <span id="productStockBadge" class="stock-tag">In Stock (14 pieces left)</span>
+                    </div>
+
+                    <div class="card-prices" style="margin-bottom: 4px;">
+                        <span id="productPrice" class="price-current" style="font-size: 1.8rem;">₦48,500</span>
+                        <span id="productOldPrice" class="price-old" style="font-size: 1.1rem;">₦58,000</span>
+                        <span style="font-size: 0.8rem; background: #fef08a; color: #854d0e; padding: 2px 6px; border-radius: 4px; font-weight: 700;">Save ₦9,500</span>
+                    </div>
+
+                    <p id="productShortDesc" style="color: var(--text-muted); font-size: 0.95rem;">
+                        Effortlessly regal two-piece silk-cotton kimono paired with fluid wide-leg trousers, dyed by master Abeokuta/Lagos artisans.
+                    </p>
+
+                    <!-- Color Picker -->
+                    <div class="variant-picker">
+                        <div class="variant-label">
+                            <span>Color: <strong id="selectedColorName">Indigo Tie-Dye</strong></span>
+                        </div>
+                        <div class="color-selector" id="colorOptionsContainer">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Size Picker -->
+                    <div class="variant-picker">
+                        <div class="variant-label">
+                            <span>Select Nigerian Size:</span>
+                            <span class="size-guide-link" onclick="openSizeGuideModal()">📏 Nigerian Size Guide</span>
+                        </div>
+                        <div class="size-selector" id="sizeOptionsContainer">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Quantity -->
+                    <div class="variant-picker">
+                        <div class="variant-label">
+                            <span>Quantity:</span>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn" onclick="adjustProductQty(-1)">-</button>
+                            <input type="number" id="detailQtyInput" class="qty-input" value="1" min="1" readonly>
+                            <button class="qty-btn" onclick="adjustProductQty(1)">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Action CTAs -->
+                    <div class="sticky-buy-bar">
+                        <button class="btn btn-primary btn-block" onclick="handleDetailAddToCart()">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+                            Add to Shopping Bag
+                        </button>
+                        <button class="btn btn-gold btn-block" onclick="handleDetailBuyNow()">Instant Checkout</button>
+                        <button class="btn btn-whatsapp btn-block" onclick="handleDetailWhatsAppOrder()">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
+                            Order / Confirm Sizing on WhatsApp
+                        </button>
+                    </div>
+
+                    <!-- Lagos Delivery & Courier Info -->
+                    <div class="delivery-info-card">
+                        <div class="delivery-info-header">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                            Lagos Dispatch Zones & Rates
+                        </div>
+                        <ul class="delivery-zone-list">
+                            <li><span>Lekki, VI, Ikoyi, Ajah (Island)</span> <strong>₦2,500 (Same/Next Day)</strong></li>
+                            <li><span>Ikeja, Yaba, Surulere, Gbagada (Mainland)</span> <strong>₦3,000 (1-2 Days)</strong></li>
+                            <li><span>Ikorodu, Epe, Badagry (Outskirts)</span> <strong>₦4,000 (2-3 Days)</strong></li>
+                            <li><span>Nationwide (Abuja, PH, Ibadan, etc.)</span> <strong>₦5,500 (3-5 Days)</strong></li>
+                        </ul>
+                    </div>
+
+                    <!-- Description & Care Accordion -->
+                    <div style="margin-top: 10px; border-top: 1px solid var(--border); padding-top: 16px;">
+                        <h4 style="font-size: 1rem; margin-bottom: 8px;">Fabric & Atelier Craftsmanship</h4>
+                        <p id="productLongDesc" style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;"></p>
+                        <p style="font-size: 0.82rem; color: var(--text-muted);">
+                            <strong>Fabric Composition:</strong> <span id="productFabric"></span><br>
+                            <strong>Care Recommendations:</strong> <span id="productCare"></span><br>
+                            <strong>Origin:</strong> <span id="productMadeIn"></span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Size Guide Modal -->
+    <div id="sizeGuideModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 2000; align-items: center; justify-content: center; padding: 16px;">
+        <div style="background: white; max-width: 520px; width: 100%; border-radius: var(--radius-lg); padding: 24px; position: relative;">
+            <button onclick="closeSizeGuideModal()" style="position: absolute; top: 16px; right: 16px; font-size: 1.5rem; color: var(--text-muted);">&times;</button>
+            <h3 style="margin-bottom: 12px; font-size: 1.3rem;">Nigerian Standard Sizing Chart</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">Tailored specifically for African proportions. If in-between sizes, we recommend sizing up for fluid drape.</p>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; font-size: 0.85rem; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="background: var(--surface-alt); border-bottom: 2px solid var(--border);">
+                            <th style="padding: 8px;">Size</th>
+                            <th style="padding: 8px;">UK / NG</th>
+                            <th style="padding: 8px;">Bust (in)</th>
+                            <th style="padding: 8px;">Waist (in)</th>
+                            <th style="padding: 8px;">Hips (in)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 8px; font-weight: 700;">S</td><td style="padding: 8px;">8 - 10</td><td style="padding: 8px;">34 - 36</td><td style="padding: 8px;">26 - 28</td><td style="padding: 8px;">36 - 38</td></tr>
+                        <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 8px; font-weight: 700;">M</td><td style="padding: 8px;">12 - 14</td><td style="padding: 8px;">38 - 40</td><td style="padding: 8px;">30 - 32</td><td style="padding: 8px;">40 - 42</td></tr>
+                        <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 8px; font-weight: 700;">L</td><td style="padding: 8px;">16</td><td style="padding: 8px;">42 - 44</td><td style="padding: 8px;">34 - 36</td><td style="padding: 8px;">44 - 46</td></tr>
+                        <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 8px; font-weight: 700;">XL</td><td style="padding: 8px;">18</td><td style="padding: 8px;">46 - 48</td><td style="padding: 8px;">38 - 40</td><td style="padding: 8px;">48 - 50</td></tr>
+                        <tr><td style="padding: 8px; font-weight: 700;">XXL</td><td style="padding: 8px;">20 - 22</td><td style="padding: 8px;">50 - 52</td><td style="padding: 8px;">42 - 44</td><td style="padding: 8px;">52 - 54</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <button class="btn btn-outline btn-block btn-sm" onclick="closeSizeGuideModal()" style="margin-top: 18px;">Got It</button>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Home</span>
+        </a>
+        <a href="catalog.html" class="bottom-nav-item active">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+            <span>Catalog</span>
+        </a>
+        <a href="cart.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            <span>Bag (<span class="cart-badge" style="position: static; display: inline-flex;">0</span>)</span>
+        </a>
+        <a href="javascript:void(0)" onclick="openWhatsAppOrder()" class="bottom-nav-item whatsapp-nav">
+            <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
+            <span>WhatsApp</span>
+        </a>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-bottom" style="border-top: none;">
+            <div>&copy; 2026 DBSLagosFashion. Handcrafted in Lagos, Nigeria.</div>
+            <div><a href="catalog.html">Back to Catalog</a></div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let currentProduct = null;
+        let selectedSize = null;
+        let selectedColor = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const prodId = params.get('id') || 1;
+            currentProduct = getProductById(prodId) || PRODUCTS[0];
+            
+            renderProductDetails(currentProduct);
+        });
+
+        function renderProductDetails(prod) {
+            document.title = `${prod.name} | DBSLagosFashion`;
+            document.getElementById('breadcrumbTitle').textContent = prod.name;
+            document.getElementById('productCategoryBadge').textContent = prod.subCategory;
+            document.getElementById('productTitle').textContent = prod.name;
+            document.getElementById('productRatingText').textContent = `${prod.rating} (${prod.reviewsCount} verified reviews)`;
+            document.getElementById('productStockBadge').textContent = `In Stock (${prod.stock} pieces remaining in Lagos)`;
+            document.getElementById('productPrice').textContent = formatNaira(prod.price);
+            document.getElementById('productOldPrice').textContent = formatNaira(prod.oldPrice);
+            document.getElementById('productShortDesc').textContent = prod.shortDesc;
+            document.getElementById('productLongDesc').textContent = prod.description;
+            document.getElementById('productFabric').textContent = prod.fabric;
+            document.getElementById('productCare').textContent = prod.care;
+            document.getElementById('productMadeIn').textContent = prod.madeIn;
+
+            // Main image
+            const mainImg = document.getElementById('mainGalleryImg');
+            mainImg.src = prod.image;
+            mainImg.alt = prod.name;
+
+            // Gallery Thumbs
+            const thumbsContainer = document.getElementById('galleryThumbsContainer');
+            const galleryList = prod.gallery && prod.gallery.length > 0 ? prod.gallery : [prod.image];
+            let thumbsHtml = '';
+            galleryList.forEach((src, idx) => {
+                thumbsHtml += `
+                    <div class="thumb-item ${idx === 0 ? 'active' : ''}" onclick="switchGalleryImg('${src}', this)">
+                        <img src="${src}" alt="View ${idx + 1}" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                `;
+            });
+            thumbsContainer.innerHTML = thumbsHtml;
+
+            // Colors
+            const colorContainer = document.getElementById('colorOptionsContainer');
+            let colorHtml = '';
+            if (prod.colors && prod.colors.length > 0) {
+                selectedColor = prod.colors[0].name;
+                document.getElementById('selectedColorName').textContent = selectedColor;
+
+                prod.colors.forEach((col, idx) => {
+                    colorHtml += `
+                        <div class="color-dot ${idx === 0 ? 'active' : ''}" style="background-color: ${col.hex};" onclick="selectColor('${col.name}', this)" title="${col.name}"></div>
+                    `;
+                });
+            }
+            colorContainer.innerHTML = colorHtml;
+
+            // Sizes
+            const sizeContainer = document.getElementById('sizeOptionsContainer');
+            let sizeHtml = '';
+            if (prod.sizes && prod.sizes.length > 0) {
+                selectedSize = prod.sizes[0];
+                prod.sizes.forEach((sz, idx) => {
+                    sizeHtml += `
+                        <button class="size-btn ${idx === 0 ? 'active' : ''}" onclick="selectSize('${sz}', this)">${sz}</button>
+                    `;
+                });
+            }
+            sizeContainer.innerHTML = sizeHtml;
+        }
+
+        function switchGalleryImg(src, thumbEl) {
+            document.getElementById('mainGalleryImg').src = src;
+            document.querySelectorAll('.thumb-item').forEach(t => t.classList.remove('active'));
+            if (thumbEl) thumbEl.classList.add('active');
+        }
+
+        function selectColor(colorName, el) {
+            selectedColor = colorName;
+            document.getElementById('selectedColorName').textContent = colorName;
+            document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+            if (el) el.classList.add('active');
+        }
+
+        function selectSize(sizeVal, el) {
+            selectedSize = sizeVal;
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            if (el) el.classList.add('active');
+        }
+
+        function adjustProductQty(delta) {
+            const input = document.getElementById('detailQtyInput');
+            let val = parseInt(input.value, 10) + delta;
+            if (val < 1) val = 1;
+            input.value = val;
+        }
+
+        function handleDetailAddToCart() {
+            const qty = parseInt(document.getElementById('detailQtyInput').value, 10);
+            addToCart(currentProduct.id, selectedSize, selectedColor, qty);
+        }
+
+        function handleDetailBuyNow() {
+            handleDetailAddToCart();
+            window.location.href = 'checkout.html';
+        }
+
+        function handleDetailWhatsAppOrder() {
+            openWhatsAppOrder(currentProduct.name, currentProduct.price);
+        }
+
+        function openSizeGuideModal() {
+            document.getElementById('sizeGuideModal').style.display = 'flex';
+        }
+
+        function closeSizeGuideModal() {
+            document.getElementById('sizeGuideModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="100%" height="100%">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(10, 15)">
+    <!-- Monogram emblem -->
+    <rect x="0" y="5" width="42" height="42" rx="8" fill="#132a13" stroke="url(#goldGrad)" stroke-width="2" />
+    <path d="M12 14 H24 C28 14 30 18 30 21 C30 24 28 26 24 26 H12 Z" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M12 26 H26 C30 26 32 30 32 34 C32 38 29 40 25 40 H12 Z" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+    
+    <!-- Brand Typography -->
+    <text x="54" y="27" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="22" font-weight="800" letter-spacing="3" fill="#132a13">DBS<tspan fill="#d97706">LAGOS</tspan></text>
+    <text x="54" y="42" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="5" fill="#4b5563">HAUTE AFRICAN ATELIER</text>
+  </g>
+</svg>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | DBSLagosFashion</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#132a13">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="site-header">
+        <div class="container header-inner" style="justify-content: space-between;">
+            <a href="index.html" class="brand-logo">
+                <img src="images/logo.svg" alt="DBSLagosFashion" width="160" height="40">
+            </a>
+            <a href="catalog.html" class="btn btn-outline btn-sm">Explore More Collections</a>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container" style="max-width: 800px;">
+            <div class="order-success-hero">
+                <div class="success-icon-badge">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span class="section-tag">Order Received & Authenticated</span>
+                <h1 style="font-size: 2.2rem; margin-bottom: 8px;">E Se Gan! Thank You For Your Order</h1>
+                <p style="color: var(--text-muted); font-size: 1rem;">
+                    Your bespoke piece has been queued for preparation in our Lekki atelier.
+                </p>
+                <div style="margin-top: 12px; display: inline-block; background: var(--surface-alt); padding: 8px 18px; border-radius: var(--radius-full); font-weight: 800; font-size: 0.95rem; border: 1px dashed var(--gold);">
+                    Order Ref: <span id="confirmOrderId" style="color: var(--primary);">DBS-829104</span>
+                </div>
+            </div>
+
+            <!-- Real-Time Courier Tracking Stepper -->
+            <div class="tracking-stepper">
+                <div class="tracking-step done">
+                    <div style="font-size: 1.2rem;">✅</div>
+                    <div style="font-size: 0.82rem; margin-top: 4px;">Order Placed</div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted);">Just now</div>
+                </div>
+                <div class="tracking-step done">
+                    <div style="font-size: 1.2rem;">💳</div>
+                    <div style="font-size: 0.82rem; margin-top: 4px;">Payment Cleared</div>
+                    <div id="confirmPayStatus" style="font-size: 0.7rem; color: var(--success); font-weight: 700;">Verified</div>
+                </div>
+                <div class="tracking-step done" style="color: var(--gold-dark);">
+                    <div style="font-size: 1.2rem;">✂️</div>
+                    <div style="font-size: 0.82rem; margin-top: 4px;">Atelier QA</div>
+                    <div style="font-size: 0.7rem; color: var(--gold-dark); font-weight: 700;">In Progress</div>
+                </div>
+                <div class="tracking-step" style="color: var(--text-muted);">
+                    <div style="font-size: 1.2rem;">🛵</div>
+                    <div style="font-size: 0.82rem; margin-top: 4px;">Lagos Courier</div>
+                    <div id="confirmDispatchTime" style="font-size: 0.7rem; color: var(--text-muted);">Same/Next Day</div>
+                </div>
+            </div>
+
+            <!-- Receipt Card -->
+            <div class="checkout-card" id="printableReceipt">
+                <div style="display: flex; justify-content: space-between; border-bottom: 2px solid var(--border); padding-bottom: 14px; margin-bottom: 16px;">
+                    <div>
+                        <h3 style="font-size: 1.2rem;">DBSLagosFashion Official Invoice</h3>
+                        <div style="font-size: 0.82rem; color: var(--text-muted);">Plot 14, Admiralty Way, Lekki Phase 1, Lagos</div>
+                    </div>
+                    <div style="text-align: right; font-size: 0.85rem;">
+                        <div>Date: <strong id="confirmOrderDate">27 Nov 2026</strong></div>
+                        <div style="color: var(--success); font-weight: 700;" id="confirmPaymentMethodBadge">Paid via Paystack</div>
+                    </div>
+                </div>
+
+                <!-- Customer Details -->
+                <div style="background: var(--surface-alt); padding: 14px; border-radius: var(--radius-sm); margin-bottom: 18px; font-size: 0.88rem;">
+                    <div><strong>Recipient:</strong> <span id="confirmCustomerName">Adewale Bakare</span></div>
+                    <div><strong>Telephone:</strong> <span id="confirmCustomerPhone">08034567890</span></div>
+                    <div><strong>Delivery Destination:</strong> <span id="confirmCustomerAddress">Flat 4B, Admiralty Towers, Lekki Phase 1</span></div>
+                    <div><strong>Delivery Zone:</strong> <span id="confirmCustomerZone">Lagos Island (Same Day / Next Day)</span></div>
+                </div>
+
+                <!-- Items Breakdown -->
+                <h4 style="font-size: 1rem; margin-bottom: 10px;">Garments Ordered</h4>
+                <div id="confirmItemsList" style="margin-bottom: 18px;">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <!-- Totals -->
+                <div style="border-top: 1px solid var(--border); padding-top: 12px; font-size: 0.9rem;">
+                    <div class="summary-row">
+                        <span>Items Subtotal:</span>
+                        <strong id="confirmSubtotal">₦0</strong>
+                    </div>
+                    <div class="summary-row" id="confirmDiscountRow" style="display: none; color: var(--success);">
+                        <span>Promotional Discount:</span>
+                        <strong id="confirmDiscount">-₦0</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Lagos Courier Dispatch:</span>
+                        <strong id="confirmDeliveryFee">₦2,500</strong>
+                    </div>
+                    <div class="summary-row total-row" style="font-size: 1.25rem;">
+                        <span>Total Paid / Payable:</span>
+                        <strong id="confirmTotal" style="color: var(--primary);">₦0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post-Order Actions -->
+            <div style="display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 20px;">
+                <button class="btn btn-whatsapp btn-block" onclick="sendOrderConfirmationWhatsApp()">
+                    📲 Chat with Customer Support & Track Order on WhatsApp
+                </button>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <button class="btn btn-outline btn-block" onclick="window.print()">
+                        🖨️ Print Receipt
+                    </button>
+                    <a href="catalog.html" class="btn btn-primary btn-block">
+                        Shop More Styles
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Home</span>
+        </a>
+        <a href="catalog.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+            <span>Catalog</span>
+        </a>
+        <a href="cart.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            <span>Bag</span>
+        </a>
+        <a href="javascript:void(0)" onclick="openWhatsAppOrder()" class="bottom-nav-item whatsapp-nav">
+            <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
+            <span>WhatsApp</span>
+        </a>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-bottom" style="border-top: none;">
+            <div>&copy; 2026 DBSLagosFashion. Lekki Phase 1, Lagos, Nigeria.</div>
+            <div>Questions? Call Lagos Studio: +234 803 000 9988</div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let currentOrder = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const rawOrder = localStorage.getItem('dbs_last_order');
+            if (rawOrder) {
+                currentOrder = JSON.parse(rawOrder);
+            } else {
+                // Mock order for demo if opened directly
+                currentOrder = {
+                    orderId: 'DBS-829104',
+                    date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
+                    customer: {
+                        name: 'Adewale Bakare',
+                        phone: '08034567890',
+                        email: 'adewale.bakare@gmail.com',
+                        address: 'Flat 4B, Admiralty Towers, Lekki Phase 1',
+                        zone: 'Lagos Island (Lekki, VI, Ikoyi, Ajah)'
+                    },
+                    items: [
+                        {
+                            name: 'Eko Luxe Adire Silk Kimono & Wide-Leg Pant Set',
+                            size: 'L',
+                            color: 'Indigo Tie-Dye',
+                            qty: 1,
+                            price: 48500,
+                            image: 'images/prod-adire-kimono.svg'
+                        }
+                    ],
+                    subtotal: 48500,
+                    discount: 0,
+                    deliveryFee: 2500,
+                    total: 51000,
+                    paymentMethod: 'Debit/Credit Card (Paystack Secured)',
+                    paymentStatus: 'Paid & Confirmed',
+                    dispatchEstimate: 'Same Day / Next Day Courier Delivery'
+                };
+            }
+
+            renderOrderConfirmation(currentOrder);
+        });
+
+        function renderOrderConfirmation(order) {
+            document.getElementById('confirmOrderId').textContent = order.orderId;
+            document.getElementById('confirmOrderDate').textContent = order.date;
+            document.getElementById('confirmPayStatus').textContent = order.paymentStatus;
+            document.getElementById('confirmDispatchTime').textContent = order.dispatchEstimate;
+            document.getElementById('confirmPaymentMethodBadge').textContent = order.paymentMethod;
+
+            document.getElementById('confirmCustomerName').textContent = order.customer.name;
+            document.getElementById('confirmCustomerPhone').textContent = order.customer.phone;
+            document.getElementById('confirmCustomerAddress').textContent = order.customer.address;
+            document.getElementById('confirmCustomerZone').textContent = order.customer.zone;
+
+            // Items List
+            const itemsContainer = document.getElementById('confirmItemsList');
+            let itemsHtml = '';
+            order.items.forEach(item => {
+                itemsHtml += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--border);">
+                        <div>
+                            <strong>${item.qty}x ${item.name}</strong>
+                            <div style="font-size: 0.78rem; color: var(--text-muted);">Size: ${item.size} | Color: ${item.color}</div>
+                        </div>
+                        <div style="font-weight: 700;">${formatNaira(item.price * item.qty)}</div>
+                    </div>
+                `;
+            });
+            itemsContainer.innerHTML = itemsHtml;
+
+            document.getElementById('confirmSubtotal').textContent = formatNaira(order.subtotal);
+            if (order.discount > 0) {
+                document.getElementById('confirmDiscountRow').style.display = 'flex';
+                document.getElementById('confirmDiscount').textContent = '-' + formatNaira(order.discount);
+            }
+            document.getElementById('confirmDeliveryFee').textContent = formatNaira(order.deliveryFee);
+            document.getElementById('confirmTotal').textContent = formatNaira(order.total);
+        }
+
+        function sendOrderConfirmationWhatsApp() {
+            if (!currentOrder) return;
+            const text = `Hello DBSLagosFashion! I just placed Order *${currentOrder.orderId}* for ${formatNaira(currentOrder.total)} to be delivered to *${currentOrder.customer.address}*. Please confirm receipt and let me know when the dispatch rider moves!`;
+            window.open(`https://wa.me/2348030009988?text=${encodeURIComponent(text)}`, '_blank');
+        }
+    </script>
+</body>
+</html>

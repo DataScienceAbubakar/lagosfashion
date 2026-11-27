@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="100%" stop-color="#18181b"/>
+    </linearGradient>
+    <pattern id="embroideryPattern" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="10" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.4"/>
+      <path d="M15 5 L25 15 L15 25 L5 15 Z" fill="none" stroke="#d97706" stroke-width="1.2" opacity="0.6"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="750" fill="url(#bgGrad2)"/>
+  
+  <!-- Agbada Silhouette Art -->
+  <g transform="translate(100, 70)">
+    <!-- Fila Traditional Cap -->
+    <path d="M175 45 C185 20 220 20 230 45 C230 65 210 65 175 65 Z" fill="#d97706"/>
+    <path d="M175 48 Q200 40 230 48" stroke="#fef08a" stroke-width="2" fill="none"/>
+    <ellipse cx="202" cy="78" rx="26" ry="32" fill="#78350f" opacity="0.9"/>
+    
+    <!-- Grand Agbada Wings -->
+    <path d="M70 140 Q200 90 330 140 L350 420 Q300 460 250 400 L250 560 L150 560 L150 400 Q100 460 50 420 Z" fill="#b45309"/>
+    
+    <!-- Agbada Inner Tunic & Chest Filigree -->
+    <path d="M155 125 L200 170 L245 125 L240 450 L160 450 Z" fill="#92400e"/>
+    <!-- Intricate Chest Embroidery Plate -->
+    <rect x="165" y="145" width="70" height="120" rx="8" fill="#fef3c7" opacity="0.95"/>
+    <rect x="165" y="145" width="70" height="120" rx="8" fill="url(#embroideryPattern)"/>
+    <path d="M200 145 L200 265 M175 205 L225 205" stroke="#b45309" stroke-width="2.5"/>
+    
+    <!-- Tapered Trousers -->
+    <path d="M165 520 L155 640 L195 640 L200 550 L205 550 L210 640 L250 640 L240 520 Z" fill="#78350f"/>
+  </g>
+  
+  <rect x="40" y="40" width="130" height="28" rx="14" fill="#92400e" stroke="#fbbf24" stroke-width="1"/>
+  <text x="105" y="58" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" fill="#fef3c7" text-anchor="middle">PURE IRISH LINEN</text>
+  
+  <text x="300" y="715" font-family="'Cinzel', Georgia, serif" font-size="20" font-weight="700" fill="#fef3c7" text-anchor="middle" letter-spacing="4">LEKKI SUNSET AGBADA</text>
+</svg>

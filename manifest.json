@@ -1,0 +1,19 @@
+{
+  "name": "DBSLagosFashion - Haute African Atelier",
+  "short_name": "DBSLagos",
+  "description": "Lagos-based ready-to-wear and artisanal luxury African fashion e-commerce storefront.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#132a13",
+  "theme_color": "#132a13",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./images/logo.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["shopping", "lifestyle", "fashion"]
+}

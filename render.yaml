@@ -1,0 +1,31 @@
+﻿services:
+  # Option A: Fast Zero-Cold-Start Static Site (Free on Render)
+  - type: static_site
+    name: dbs-lagos-fashion-static
+    repo: https://github.com/your-username/lagosfashion
+    branch: main
+    buildCommand: ""
+    staticPublishPath: ./
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /images/*
+        name: Cache-Control
+        value: public, max-age=604800, immutable
+
+  # Option B: Node.js Web Service (if running server.js)
+  - type: web
+    name: dbs-lagos-fashion-node
+    env: node
+    plan: free
+    branch: main
+    buildCommand: "npm test"
+    startCommand: "npm start"
+    envVars:
+      - key: NODE_ENV
+        value: production

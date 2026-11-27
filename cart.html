@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Bag | DBSLagosFashion</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#132a13">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-logo">
+                <img src="images/logo.svg" alt="DBSLagosFashion Logo" width="180" height="44">
+            </a>
+
+            <nav class="desktop-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="catalog.html" class="nav-link">Shop Collection</a>
+                <a href="about.html" class="nav-link">Our Atelier</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="catalog.html" class="btn btn-outline btn-sm">Continue Shopping</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container">
+            <h1 style="font-size: 2.2rem; margin-bottom: 24px;">Your Shopping Bag</h1>
+
+            <div class="cart-layout" id="cartContentWrapper">
+                <!-- Left: Items list -->
+                <div class="cart-items-table" id="cartItemsContainer">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <!-- Right: Summary Card -->
+                <div class="cart-summary-card">
+                    <h3 class="summary-title">Order Summary</h3>
+
+                    <div class="summary-row">
+                        <span>Items Subtotal:</span>
+                        <strong id="cartSubtotalText">₦0</strong>
+                    </div>
+
+                    <div class="summary-row" id="cartDiscountRow" style="display: none; color: var(--success);">
+                        <span>Coupon Discount:</span>
+                        <strong id="cartDiscountText">-₦0</strong>
+                    </div>
+
+                    <!-- Lagos Zone Delivery Selector -->
+                    <div style="margin: 16px 0; padding: 12px; background: #f8fafc; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+                        <label style="font-size: 0.85rem; font-weight: 700; display: block; margin-bottom: 6px;">Select Lagos Delivery Zone:</label>
+                        <select id="cartDeliverySelect" class="form-control" onchange="handleCartDeliveryChange(this.value)">
+                            <option value="lagos_island">Lagos Island (Lekki, VI, Ikoyi, Ajah) - ₦2,500</option>
+                            <option value="lagos_mainland">Lagos Mainland (Ikeja, Yaba, Surulere) - ₦3,000</option>
+                            <option value="lagos_outskirts">Lagos Outskirts (Ikorodu, Epe, Badagry) - ₦4,000</option>
+                            <option value="interstate_delivery">Interstate Nationwide - ₦5,500</option>
+                        </select>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Courier Dispatch:</span>
+                        <strong id="cartDeliveryFeeText">₦2,500</strong>
+                    </div>
+
+                    <div class="summary-row total-row">
+                        <span>Total (NGN):</span>
+                        <strong id="cartTotalText">₦0</strong>
+                    </div>
+
+                    <!-- Coupon Input -->
+                    <div style="margin: 18px 0;">
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="couponCodeInput" class="form-control" placeholder="Coupon Code (e.g. LAGOS10)" style="text-transform: uppercase;">
+                            <button class="btn btn-outline btn-sm" onclick="handleApplyCoupon()">Apply</button>
+                        </div>
+                        <div style="font-size: 0.75rem; color: var(--gold-dark); margin-top: 4px;">Tip: Use code <strong>LAGOS10</strong> for 10% launch discount!</div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <a href="checkout.html" class="btn btn-primary btn-block">Proceed to Checkout →</a>
+                        <button class="btn btn-whatsapp btn-block" onclick="openWhatsAppOrder()">
+                            Checkout via WhatsApp Assistant
+                        </button>
+                    </div>
+
+                    <div style="font-size: 0.78rem; color: var(--text-muted); text-align: center; margin-top: 14px;">
+                        🔒 100% Encrypted Nigerian Payment Switch (Paystack / Interswitch)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Home</span>
+        </a>
+        <a href="catalog.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+            <span>Catalog</span>
+        </a>
+        <a href="cart.html" class="bottom-nav-item active">
+            <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            <span>Bag (<span class="cart-badge" style="position: static; display: inline-flex;">0</span>)</span>
+        </a>
+        <a href="javascript:void(0)" onclick="openWhatsAppOrder()" class="bottom-nav-item whatsapp-nav">
+            <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
+            <span>WhatsApp</span>
+        </a>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-bottom" style="border-top: none;">
+            <div>&copy; 2026 DBSLagosFashion Atelier. Safe and secure Lagos shopping.</div>
+            <div><a href="catalog.html">Continue Shopping</a></div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let currentCartDeliveryFee = 2500;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCartPage();
+        });
+
+        function handleCartDeliveryChange(zoneId) {
+            const zone = LAGOS_DELIVERY_ZONES.find(z => z.id === zoneId) || LAGOS_DELIVERY_ZONES[0];
+            currentCartDeliveryFee = zone.fee;
+            renderCartPage();
+        }
+
+        function handleApplyCoupon() {
+            const input = document.getElementById('couponCodeInput');
+            if (input && input.value) {
+                applyCoupon(input.value);
+                renderCartPage();
+            }
+        }
+
+        function renderCartPage() {
+            const container = document.getElementById('cartItemsContainer');
+            if (!container) return;
+
+            if (cart.length === 0) {
+                document.getElementById('cartContentWrapper').innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: white; border-radius: var(--radius-md); border: 1px solid var(--border);">
+                        <div style="font-size: 3rem; margin-bottom: 16px;">🛍️</div>
+                        <h2 style="font-size: 1.8rem; margin-bottom: 8px;">Your Shopping Bag is Empty</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 24px;">Discover our exclusive ready-to-wear pieces and artisan hand-dyed sets.</p>
+                        <a href="catalog.html" class="btn btn-primary">Start Shopping in Lagos</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            cart.forEach((item, idx) => {
+                html += `
+                    <div class="cart-item-row">
+                        <div class="cart-item-img">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div>
+                            <h4 style="font-size: 1rem; margin-bottom: 4px;">${item.name}</h4>
+                            <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">
+                                Size: <strong>${item.size}</strong> | Color: <strong>${item.color}</strong>
+                            </div>
+                            <div style="font-weight: 800; color: var(--primary);">${formatNaira(item.price)}</div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
+                            <div class="qty-control" style="transform: scale(0.9); transform-origin: right center;">
+                                <button class="qty-btn" onclick="updateCartQuantity(${idx}, ${item.qty - 1})">-</button>
+                                <input type="number" class="qty-input" value="${item.qty}" readonly>
+                                <button class="qty-btn" onclick="updateCartQuantity(${idx}, ${item.qty + 1})">+</button>
+                            </div>
+                            <button onclick="removeFromCart(${idx})" style="color: var(--danger); font-size: 0.78rem; text-decoration: underline; font-weight: 600;">Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            // Recalculate summary
+            const subtotal = getCartSubtotal();
+            const discount = getCartDiscount();
+            const total = Math.max(0, subtotal - discount + currentCartDeliveryFee);
+
+            document.getElementById('cartSubtotalText').textContent = formatNaira(subtotal);
+            
+            const discountRow = document.getElementById('cartDiscountRow');
+            if (discount > 0) {
+                discountRow.style.display = 'flex';
+                document.getElementById('cartDiscountText').textContent = '-' + formatNaira(discount);
+            } else {
+                discountRow.style.display = 'none';
+            }
+
+            document.getElementById('cartDeliveryFeeText').textContent = formatNaira(currentCartDeliveryFee);
+            document.getElementById('cartTotalText').textContent = formatNaira(total);
+        }
+    </script>
+</body>
+</html>

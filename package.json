@@ -1,0 +1,22 @@
+﻿{
+  "name": "dbs-lagos-fashion",
+  "version": "1.0.0",
+  "description": "DBSLagosFashion - Lagos E-Commerce SME Prototype for Render Deployment",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node -c server.js && node -c js/app.js && node -c js/products.js && node -c js/checkout.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "lagos",
+    "nigeria",
+    "pwa",
+    "render"
+  ],
+  "author": "DBSLagosFashion",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

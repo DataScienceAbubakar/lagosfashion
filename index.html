@@ -1,0 +1,324 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBSLagosFashion | Haute African Atelier - Ready-to-Wear Lagos</title>
+    <meta name="description" content="Lagos-based ready-to-wear and artisanal luxury fashion. Hand-dyed Adire silk, tailored Agbada sets, and modern African silhouettes. Same-day Lagos delivery.">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#132a13">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <aside class="announcement-bar">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <span>🚀 <strong>Same-Day Dispatch</strong> across Lagos Island & Mainland | Free returns within 7 days</span>
+            <button class="data-saver-pill" onclick="toggleLiteMode()" title="Toggle Data-Saver Mode to save mobile internet bandwidth">
+                <span>⚡</span> <span>Data-Saver: OFF</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Header Navigation -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand-logo" aria-label="DBSLagosFashion Home">
+                <img src="images/logo.svg" alt="DBSLagosFashion Logo" width="180" height="44">
+            </a>
+
+            <!-- Desktop Links -->
+            <nav class="desktop-nav" aria-label="Main Navigation">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="catalog.html" class="nav-link">Shop Collection</a>
+                <a href="catalog.html?cat=women" class="nav-link">Women</a>
+                <a href="catalog.html?cat=men" class="nav-link">Men</a>
+                <a href="about.html" class="nav-link">Our Atelier</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="header-actions">
+                <a href="javascript:void(0)" onclick="openWhatsAppOrder()" class="icon-btn" style="color: #16a34a;" title="Chat with Lagos Fashion Stylist on WhatsApp">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
+                </a>
+                <a href="cart.html" class="icon-btn" aria-label="Shopping Bag">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="hero-tag">SS26 Runway & Ready-to-Wear</span>
+                    <h1 class="hero-title">Ancestral Craft.<br><span class="text-gold">Metropolitan Lagos</span> Silhouette.</h1>
+                    <p class="hero-lead">Hand-dyed Adire silks, structured linen Agbadas, and power-cut wax pieces designed for the confident African tastemaker. Tailored in Lagos, delivered nationwide.</p>
+                    <div class="hero-ctas">
+                        <a href="catalog.html" class="btn btn-gold">Explore The Collection</a>
+                        <a href="javascript:void(0)" onclick="openWhatsAppOrder()" class="btn btn-outline" style="border-color: #fef08a; color: #fef08a;">Custom Sizing on WhatsApp</a>
+                    </div>
+                </div>
+                <div class="hero-media">
+                    <img src="images/hero-banner.svg" alt="DBSLagosFashion Spring Summer Runway" width="600" height="420" loading="eager">
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Strip -->
+        <section class="features-strip">
+            <div class="container features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    </div>
+                    <div>
+                        <div class="feature-title">Fast Lagos Delivery</div>
+                        <div class="feature-desc">Same-day Island & Mainland dispatch</div>
+                    </div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                    </div>
+                    <div>
+                        <div class="feature-title">Multiple Payment Ways</div>
+                        <div class="feature-desc">Cards, USSD, Transfer & Pay on Delivery</div>
+                    </div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div>
+                        <div class="feature-title">100% Authentic Fabric</div>
+                        <div class="feature-desc">Genuine Adire, Irish Linen & Super-Wax</div>
+                    </div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <div>
+                        <div class="feature-title">Stylist Consultations</div>
+                        <div class="feature-desc">Live fitting advice via WhatsApp</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Banners -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Curated Collections</span>
+                    <h2 class="section-title">Shop by Category</h2>
+                    <p class="section-desc">From ceremonial celebrations to smart metropolitan office wear, discover silhouettes made for the African climate.</p>
+                </div>
+                <div class="category-strip">
+                    <a href="catalog.html?cat=women" class="category-card">
+                        <img src="images/real-adire-kimono.jpeg" alt="Women Ready to wear" loading="lazy">
+                        <div class="category-card-content">
+                            <h3 class="category-card-title">Women's Couture</h3>
+                            <p style="font-size: 0.85rem; color: #fef08a;">Adire sets, Peplum tops & Maxis →</p>
+                        </div>
+                    </a>
+                    <a href="catalog.html?cat=men" class="category-card">
+                        <img src="images/real-agbada-set.jpeg" alt="Men Agbada and Kaftans" loading="lazy">
+                        <div class="category-card-content">
+                            <h3 class="category-card-title">Men's Modern Agbada</h3>
+                            <p style="font-size: 0.85rem; color: #fef08a;">Linen Agbadas & Cord Kaftans →</p>
+                        </div>
+                    </a>
+                    <a href="catalog.html?cat=accessories" class="category-card">
+                        <img src="images/real-asooke-bundle.jpeg" alt="Aso-Oke Accessories" loading="lazy">
+                        <div class="category-card-content">
+                            <h3 class="category-card-title">Artisanal Accessories</h3>
+                            <p style="font-size: 0.85rem; color: #fef08a;">Handwoven Aso-Oke Bags & Hats →</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Bestsellers -->
+        <section class="section" style="background-color: var(--surface);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Trending Now in Lagos</span>
+                    <h2 class="section-title">Signature Bestsellers</h2>
+                    <p class="section-desc">Our most coveted pieces, crafted in limited production runs to preserve bespoke uniqueness.</p>
+                </div>
+
+                <div class="product-grid" id="featuredProductGrid">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="catalog.html" class="btn btn-outline" style="min-width: 240px;">View Full 2026 Catalog</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lagos Craftsmanship Spotlight -->
+        <section class="section" style="background: #f4f5f6;">
+            <div class="container" style="display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center;">
+                <div style="background: var(--surface); padding: 36px; border-radius: var(--radius-lg); border: 1px solid var(--border);">
+                    <span class="section-tag">Made in Nigeria</span>
+                    <h2 style="font-size: 2rem; margin-bottom: 14px;">Ethical Sourcing & Heritage Textiles</h2>
+                    <p style="color: var(--text-muted); margin-bottom: 16px;">
+                        Every piece at <strong>DBSLagosFashion</strong> supports master textile dyers in Abeokuta, hand-loom weavers in Iseyin, and seasoned garment artisans in our Lekki studio. We champion slow, dignified fashion with zero-waste pattern drafting.
+                    </p>
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 24px;">
+                        <div>
+                            <div style="font-size: 1.8rem; font-weight: 800; color: var(--gold-dark);">100%</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Locally Tailored in Lagos</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 1.8rem; font-weight: 800; color: var(--gold-dark);">&lt; 1MB</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Data-Light PWA Load</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 1.8rem; font-weight: 800; color: var(--gold-dark);">24hr</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Fast Dispatch Time</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Bottom Bar">
+        <a href="index.html" class="bottom-nav-item active">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>Home</span>
+        </a>
+        <a href="catalog.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+            <span>Catalog</span>
+        </a>
+        <a href="cart.html" class="bottom-nav-item">
+            <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            <span>Bag (<span class="cart-badge" style="position: static; display: inline-flex;">0</span>)</span>
+        </a>
+        <a href="javascript:void(0)" onclick="openWhatsAppOrder()" class="bottom-nav-item whatsapp-nav">
+            <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
+            <span>WhatsApp</span>
+        </a>
+    </nav>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="images/logo.svg" alt="DBSLagosFashion" width="160" height="40" style="filter: brightness(0) invert(1); margin-bottom: 16px;">
+                    <p style="font-size: 0.88rem; color: #94a3b8; margin-bottom: 16px;">
+                        Lagos-born haute African ready-to-wear atelier. We deliver authentic modern fashion engineered for speed, low data usage, and effortless styling.
+                    </p>
+                    <div style="font-size: 0.85rem; color: #d4af37;">
+                        📍 Studio: Plot 14, Admiralty Way, Lekki Phase 1, Lagos, Nigeria
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Collections</h4>
+                    <ul class="footer-links">
+                        <li><a href="catalog.html?cat=women">Women's Silk & Adire</a></li>
+                        <li><a href="catalog.html?cat=men">Men's Modern Agbada</a></li>
+                        <li><a href="catalog.html?cat=accessories">Handwoven Aso-Oke</a></li>
+                        <li><a href="catalog.html?tag=Bestseller">Lagos Bestsellers</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Client Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">Bespoke Fitting & Sizing</a></li>
+                        <li><a href="contact.html#shipping">Lagos Delivery Zones</a></li>
+                        <li><a href="contact.html#returns">7-Day Return Policy</a></li>
+                        <li><a href="order-confirmation.html">Track Existing Order</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Secured Payments</h4>
+                    <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 12px;">Powered by Paystack & Interswitch switch:</p>
+                    <div style="font-size: 0.8rem; color: #cbd5e1; line-height: 1.8;">
+                        • 🇳🇬 Verve, Visa & Mastercard<br>
+                        • ⚡ Instant Bank Transfer (Titan/Wema)<br>
+                        • 📱 Direct USSD (*737*, *966*, *901*)<br>
+                        • 📦 Pay on Delivery (Lagos Island & Mainland)
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 DBSLagosFashion Atelier Ltd. All rights reserved. Built with Mobile-First PWA Technology.</div>
+                <div><a href="javascript:void(0)" onclick="toggleLiteMode()" style="color: #d4af37; text-decoration: underline;">Toggle Data-Saver Mode</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/products.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Render Top 4 Featured Products on Homepage
+        document.addEventListener('DOMContentLoaded', () => {
+            const grid = document.getElementById('featuredProductGrid');
+            if (grid && typeof PRODUCTS !== 'undefined') {
+                const featured = PRODUCTS.slice(0, 4);
+                let html = '';
+                featured.forEach(p => {
+                    html += `
+                        <article class="product-card card-anim">
+                            <a href="product.html?id=${p.id}" class="card-media">
+                                <img src="${p.image}" alt="${p.name}" loading="lazy">
+                                <span class="card-tag">${p.tag}</span>
+                                <span class="card-badge-right">${p.badge}</span>
+                            </a>
+                            <div class="card-body">
+                                <span class="card-category">${p.subCategory}</span>
+                                <h3 class="card-title">
+                                    <a href="product.html?id=${p.id}">${p.name}</a>
+                                </h3>
+                                <div class="card-rating">
+                                    <span>★★★★★</span>
+                                    <span class="rating-count">(${p.reviewsCount})</span>
+                                </div>
+                                <div class="card-prices">
+                                    <span class="price-current">${formatNaira(p.price)}</span>
+                                    <span class="price-old">${formatNaira(p.oldPrice)}</span>
+                                </div>
+                                <div class="card-actions">
+                                    <button class="btn btn-primary btn-sm btn-block" onclick="addToCart(${p.id})">Add to Bag</button>
+                                    <button class="btn btn-sm" onclick="openWhatsAppOrder('${p.name}', ${p.price})" style="background: #25d366; color: white;" title="Order via WhatsApp">
+                                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                });
+                grid.innerHTML = html;
+            }
+        });
+    </script>
+</body>
+</html>
+
