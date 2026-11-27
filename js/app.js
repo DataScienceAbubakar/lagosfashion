@@ -201,7 +201,7 @@ function updateLiteModeButtons(isLite) {
    ========================================================================== */
 
 function openWhatsAppOrder(productName = null, productPrice = null) {
-    const lagosHotline = "2348030009988"; // Official Studio WhatsApp
+    const lagosHotline = "233560830496"; // Official Studio WhatsApp
     let text = "";
     if (productName) {
         text = `Hello DBSLagosFashion! I want to order the "${productName}" (${formatNaira(productPrice)}). Please check availability and sizing.`;
@@ -274,4 +274,5 @@ function registerServiceWorker() {
         });
     }
 }
+
 

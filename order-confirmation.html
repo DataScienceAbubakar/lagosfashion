@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -46,22 +46,22 @@
             <!-- Real-Time Courier Tracking Stepper -->
             <div class="tracking-stepper">
                 <div class="tracking-step done">
-                    <div style="font-size: 1.2rem;">✅</div>
+                    <div style="font-size: 1.2rem;">âœ…</div>
                     <div style="font-size: 0.82rem; margin-top: 4px;">Order Placed</div>
                     <div style="font-size: 0.7rem; color: var(--text-muted);">Just now</div>
                 </div>
                 <div class="tracking-step done">
-                    <div style="font-size: 1.2rem;">💳</div>
+                    <div style="font-size: 1.2rem;">ðŸ’³</div>
                     <div style="font-size: 0.82rem; margin-top: 4px;">Payment Cleared</div>
                     <div id="confirmPayStatus" style="font-size: 0.7rem; color: var(--success); font-weight: 700;">Verified</div>
                 </div>
                 <div class="tracking-step done" style="color: var(--gold-dark);">
-                    <div style="font-size: 1.2rem;">✂️</div>
+                    <div style="font-size: 1.2rem;">âœ‚ï¸</div>
                     <div style="font-size: 0.82rem; margin-top: 4px;">Atelier QA</div>
                     <div style="font-size: 0.7rem; color: var(--gold-dark); font-weight: 700;">In Progress</div>
                 </div>
                 <div class="tracking-step" style="color: var(--text-muted);">
-                    <div style="font-size: 1.2rem;">🛵</div>
+                    <div style="font-size: 1.2rem;">ðŸ›µ</div>
                     <div style="font-size: 0.82rem; margin-top: 4px;">Lagos Courier</div>
                     <div id="confirmDispatchTime" style="font-size: 0.7rem; color: var(--text-muted);">Same/Next Day</div>
                 </div>
@@ -98,19 +98,19 @@
                 <div style="border-top: 1px solid var(--border); padding-top: 12px; font-size: 0.9rem;">
                     <div class="summary-row">
                         <span>Items Subtotal:</span>
-                        <strong id="confirmSubtotal">₦0</strong>
+                        <strong id="confirmSubtotal">â‚¦0</strong>
                     </div>
                     <div class="summary-row" id="confirmDiscountRow" style="display: none; color: var(--success);">
                         <span>Promotional Discount:</span>
-                        <strong id="confirmDiscount">-₦0</strong>
+                        <strong id="confirmDiscount">-â‚¦0</strong>
                     </div>
                     <div class="summary-row">
                         <span>Lagos Courier Dispatch:</span>
-                        <strong id="confirmDeliveryFee">₦2,500</strong>
+                        <strong id="confirmDeliveryFee">â‚¦2,500</strong>
                     </div>
                     <div class="summary-row total-row" style="font-size: 1.25rem;">
                         <span>Total Paid / Payable:</span>
-                        <strong id="confirmTotal" style="color: var(--primary);">₦0</strong>
+                        <strong id="confirmTotal" style="color: var(--primary);">â‚¦0</strong>
                     </div>
                 </div>
             </div>
@@ -118,11 +118,11 @@
             <!-- Post-Order Actions -->
             <div style="display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 20px;">
                 <button class="btn btn-whatsapp btn-block" onclick="sendOrderConfirmationWhatsApp()">
-                    📲 Chat with Customer Support & Track Order on WhatsApp
+                    ðŸ“² Chat with Customer Support & Track Order on WhatsApp
                 </button>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                     <button class="btn btn-outline btn-block" onclick="window.print()">
-                        🖨️ Print Receipt
+                        ðŸ–¨ï¸ Print Receipt
                     </button>
                     <a href="catalog.html" class="btn btn-primary btn-block">
                         Shop More Styles
@@ -156,7 +156,7 @@
     <footer class="site-footer">
         <div class="container footer-bottom" style="border-top: none;">
             <div>&copy; 2026 DBSLagosFashion. Lekki Phase 1, Lagos, Nigeria.</div>
-            <div>Questions? Call Lagos Studio: +234 803 000 9988</div>
+            <div>Questions? Call Lagos Studio: +233 56 083 0496</div>
         </div>
     </footer>
 
@@ -245,8 +245,10 @@
         function sendOrderConfirmationWhatsApp() {
             if (!currentOrder) return;
             const text = `Hello DBSLagosFashion! I just placed Order *${currentOrder.orderId}* for ${formatNaira(currentOrder.total)} to be delivered to *${currentOrder.customer.address}*. Please confirm receipt and let me know when the dispatch rider moves!`;
-            window.open(`https://wa.me/2348030009988?text=${encodeURIComponent(text)}`, '_blank');
+            window.open(`https://wa.me/233560830496?text=${encodeURIComponent(text)}`, '_blank');
         }
     </script>
 </body>
 </html>
+
+
